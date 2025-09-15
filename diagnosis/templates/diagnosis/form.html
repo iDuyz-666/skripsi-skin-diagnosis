@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Deteksi Dini Skabies</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #0d1b2a, #1b263b);
+      color: #fff;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .card {
+      background: #141923;
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .btn-warning, .btn-outline-warning, .btn-outline-light {
+      font-weight: bold;
+      border-radius: 12px;
+      padding: 0.5rem 1rem;
+    }
+    .btn-warning {
+      background: #ffd700;
+      color: #0d1b2a;
+      border: none;
+    }
+    .btn-warning:hover {
+      background: #e6c200;
+    }
+    .form-label {
+      color: #ffd700;
+      font-weight: bold;
+    }
+    .result-box {
+      background: #0f1724;
+      border: 1px solid #ffd700;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+    .nav-links {
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media (max-width: 576px) {
+      .card { padding: 1rem; }
+      .btn { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow-sm">
+
+          <!-- Tombol Navigasi -->
+          <div class="nav-links">
+            <a href="{% url 'analysis' %}" class="btn btn-outline-light">📊 Lihat Analysis</a>
+            <a href="{% url 'admin:index' %}" class="btn btn-outline-warning">⚙️ Admin</a>
+          </div>
+
+          <h2 class="text-center mb-4" style="color:#ffd700">🩺 Deteksi Dini Skabies</h2>
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} mt-2">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+
+          {% if error %}
+            <div class="alert alert-danger mt-2">{{ error }}</div>
+          {% endif %}
+
+          <form method="post">
+            {% csrf_token %}
+
+            <!-- Input Nama -->
+            <div class="mb-4">
+              <label class="form-label">Nama Anda:</label>
+              <input type="text" name="user_name" class="form-control bg-dark text-light border-warning" 
+                     placeholder="Masukkan nama Anda" required 
+                     value="{{ form.user_name.value|default:'' }}">
+            </div>
+
+            <!-- Dropdown Gejala -->
+            <div class="mb-4">
+              <label class="form-label">Pilih Gejala:</label>
+              <select id="symptoms" name="symptoms" class="form-control bg-dark text-light border-warning" multiple required>
+                {% for symptom in form.symptoms.field.queryset %}
+                  <option value="{{ symptom.pk }}"
+                    {% if symptom.pk|stringformat:"s" in selected_symptom_ids %}selected{% endif %}>
+                    {{ symptom.name }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <button class="btn btn-warning w-100" type="submit">🔍 Diagnosa</button>
+          </form>
+
+          {% if result %}
+            <div class="result-box">
+              <h4 class="fw-bold" style="color:#ffd700;">Hasil Diagnosis</h4>
+              <h2 style="color:#ffd700;">{{ result.name }}</h2>
+              <p class="text-light">
+                {% if result.name == "Skabies" %}
+                  Hi {{ user_name }}, sepertinya hasil diagnosa Anda menunjukan Anda terkena skabies. Segera periksa ke tenaga medis, cuci pakaian & sprei, dan hindari kontak kulit langsung.
+                {% else %}
+                  Hi {{ user_name }}, kemungkinan bukan skabies. Pantau gejala; konsultasi jika berlanjut.
+                {% endif %}
+              </p>
+            </div>
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Choices untuk dropdown -->
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      new Choices("#symptoms", {
+        removeItemButton: true,
+        searchPlaceholderValue: "Cari gejala...",
+        noResultsText: "Gejala tidak ditemukan",
+        itemSelectText: "Klik untuk pilih"
+      });
+
+      // Validasi dropdown minimal 1 gejala
+      document.querySelector("form").addEventListener("submit", function(e){
+        if(document.querySelector("#symptoms").selectedOptions.length === 0){
+          alert("Pilih minimal 1 gejala!");
+          e.preventDefault();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

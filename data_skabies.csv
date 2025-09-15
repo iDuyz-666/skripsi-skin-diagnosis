@@ -1,0 +1,21 @@
+gatal_malam,ruam,bintik_merah,garis_tipis,kulit_bersisik,infeksi_garukan,lokasi_sela_jari,penularan_keluarga,skabies
+1,1,1,1,0,1,1,1,Skabies
+1,1,0,1,0,0,1,1,Skabies
+0,1,0,0,1,0,0,0,Bukan Skabies
+1,0,1,1,0,1,1,1,Skabies
+0,1,0,0,1,0,0,0,Bukan Skabies
+1,0,1,0,0,0,1,0,Skabies
+0,1,0,0,1,0,0,0,Bukan Skabies
+1,1,1,1,1,1,1,1,Skabies
+0,0,0,0,1,0,0,0,Bukan Skabies
+1,1,1,1,0,1,1,0,Skabies
+0,0,0,0,0,0,0,0,Bukan Skabies
+1,0,1,0,1,0,1,1,Skabies
+0,1,0,0,1,0,0,0,Bukan Skabies
+1,1,1,1,1,1,0,1,Skabies
+0,0,0,0,1,0,0,0,Bukan Skabies
+1,1,0,1,0,1,1,0,Skabies
+0,0,0,0,0,0,0,0,Bukan Skabies
+1,0,1,1,0,1,1,1,Skabies
+0,1,0,0,1,0,0,0,Bukan Skabies
+1,1,1,1,1,1,1,1,Skabies
